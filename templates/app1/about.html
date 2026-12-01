@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}About - One Trashy Internship{% endblock %}
+
+{% block page_title %}About{% endblock %}
+
+{% block content %}
+<div class="about-panel">
+  <p class="about-text">
+    One Trashy Internship was created by two students who sought to educate others about trash sorting in a fun, gamified manner. Many of us go about our days randomly selecting a bin for our trash, and this game will help mitigate that by helping you associate common pieces of trash with their respective bin!
+  </p>
+
+  <h2 class="reference-table-heading">Reference Table</h2>
+
+  <table class="reference-table">
+    <thead>
+      <tr>
+        <th>Garbage</th>
+        <th>Compost</th>
+        <th>Recycle</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <span class="table-subheading">Unusables</span>
+          <ul>
+            <li>plastic bags</li>
+            <li>broken ceramics</li>
+            <li>syringes (puncture-sealed)</li>
+            <li>styrofoam & wrappers</li>
+          </ul>
+        </td>
+        <td>
+          <span class="table-subheading">Organic Stuff</span>
+          <ul>
+            <li>food scraps</li>
+            <li>yard waste</li>
+            <li>paper towels / napkins</li>
+            <li>coffee grounds</li>
+          </ul>
+        </td>
+        <td>
+          <span class="table-subheading">Recyclables</span>
+          <ul>
+            <li>clean paper & cardboard</li>
+            <li>plastic bottles & jugs</li>
+            <li>glass containers</li>
+            <li>metal & aluminum cans</li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}

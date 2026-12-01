@@ -1,0 +1,21 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'truckmenu/truckmenu.css' %}?v=2">
+
+<div class="tm" id="truck-menu" data-state="closed">
+  <button class="tm-truck" type="button" aria-expanded="false" aria-controls="tm-bags" aria-label="Toggle menu">
+    <span class="tm-puffs" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="tm-truck-art" data-sprite="truck" aria-hidden="true"></span>
+    <span class="tm-truck-label">Menu</span>
+  </button>
+
+  <nav class="tm-bags" id="tm-bags" aria-label="Main menu">
+    {% for item in menu_items %}
+      <a class="tm-bag" href="{{ item.url }}" style="--i: {{ forloop.counter0 }}"{% if item.active %} aria-current="page"{% endif %}>
+        <span class="tm-bag-art" data-sprite="bag" aria-hidden="true"></span>
+        <span class="tm-bag-label">{{ item.label }}</span>
+      </a>
+    {% endfor %}
+  </nav>
+</div>
+
+<script src="{% static 'truckmenu/truckmenu.js' %}" defer></script>

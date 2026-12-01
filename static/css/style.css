@@ -1,0 +1,334 @@
+@font-face {
+  font-family: 'StreakFont';
+  src: url('/static/fonts/StreakGeneratedMono-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'StreakColorFont';
+  src: url('/static/fonts/StreakGeneratedColor-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body {
+  background-color: #14383a;
+  background-image: url('/static/images/background.png?v=2');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
+  font-family: 'StreakFont', 'Courier New', monospace;
+  color: #ffffff;
+  position: relative;
+}
+
+.top-auth-link {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.top-auth-link a {
+  font-family: 'StreakFont', monospace;
+  font-size: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  background: #14152b;
+  border: 2px solid #14152b;
+  padding: 7px 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+  transition: all 0.15s ease-in-out;
+}
+
+.top-auth-link a:hover {
+  background: #00c2ff;
+  border-color: #00c2ff;
+  color: #14152b;
+}
+
+.auth-user-greeting {
+  font-family: 'StreakFont', monospace;
+  font-size: 11px;
+  color: #ffe14d;
+  background: rgba(20, 21, 43, 0.85);
+  padding: 6px 10px;
+  border: 1px solid #14152b;
+  text-transform: uppercase;
+}
+
+.header-banner {
+  text-align: center;
+  padding-top: 25px;
+  padding-bottom: 5px;
+}
+
+.game-title-image {
+  max-width: 620px;
+  width: 90%;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  display: inline-block;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+}
+
+.page-title {
+  font-family: 'StreakFont', monospace;
+  font-size: 24px;
+  text-align: center;
+  color: #ffffff;
+  margin-top: 14px;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 0 #14152b, -2px -2px 0 #14152b, 2px -2px 0 #14152b, -2px 2px 0 #14152b;
+}
+
+.main-content-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 20px 40px 20px;
+}
+
+.intro-video-container {
+  width: 100%;
+  max-width: 680px;
+  height: 380px;
+  margin: 0 auto;
+  background: rgba(20, 21, 43, 0.8);
+  border: 3px solid #14152b;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-video-label {
+  font-family: 'StreakFont', monospace;
+  font-size: 18px;
+  color: #00c2ff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 0 #14152b;
+}
+
+.game-container {
+  width: 100%;
+  max-width: 720px;
+  height: 440px;
+  margin: 0 auto;
+  background: rgba(20, 21, 43, 0.8);
+  border: 3px solid #14152b;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-box-label {
+  font-family: 'StreakFont', monospace;
+  font-size: 20px;
+  color: #00c2ff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 0 #14152b;
+}
+
+.how-to-play-space {
+  min-height: 280px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.about-panel {
+  max-width: 760px;
+  margin: 0 auto;
+  background: rgba(20, 21, 43, 0.8);
+  border: 3px solid #14152b;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.4);
+  padding: 30px 35px;
+}
+
+.about-text {
+  font-family: 'StreakFont', monospace;
+  font-size: 12px;
+  line-height: 1.9;
+  text-align: center;
+  color: #f8fafc;
+  margin-bottom: 30px;
+  letter-spacing: 0.5px;
+}
+
+.reference-table-heading {
+  font-family: 'StreakFont', monospace;
+  font-size: 18px;
+  text-align: center;
+  color: #ffe14d;
+  margin-top: 10px;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 0 #14152b;
+}
+
+.reference-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid #14152b;
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.reference-table th {
+  background: #14152b;
+  color: #00c2ff;
+  font-family: 'StreakFont', monospace;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #334155;
+  width: 33.33%;
+}
+
+.reference-table td {
+  padding: 14px 16px;
+  border: 1px solid #334155;
+  vertical-align: top;
+}
+
+.table-subheading {
+  display: block;
+  font-family: 'StreakFont', monospace;
+  font-size: 10px;
+  color: #ffe14d;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed #475569;
+  padding-bottom: 4px;
+}
+
+.reference-table ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.reference-table li {
+  font-family: 'StreakFont', monospace;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #e2e8f0;
+  padding: 2px 0;
+}
+
+.reference-table li::before {
+  content: "> ";
+  color: #00c2ff;
+}
+
+.auth-box {
+  max-width: 440px;
+  margin: 10px auto;
+  background: rgba(20, 21, 43, 0.85);
+  border: 3px solid #14152b;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.4);
+  padding: 30px;
+  color: #ffffff;
+}
+
+.auth-box label {
+  font-family: 'StreakFont', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #00c2ff;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.auth-box input[type="text"],
+.auth-box input[type="password"],
+.auth-box input[type="email"] {
+  width: 100%;
+  padding: 10px;
+  background: #0f172a;
+  border: 2px solid #334155;
+  color: #ffffff;
+  font-family: 'StreakFont', monospace;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+.auth-box input[type="text"]:focus,
+.auth-box input[type="password"]:focus,
+.auth-box input[type="email"]:focus {
+  outline: none;
+  border-color: #00c2ff;
+  background: #1e293b;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  padding: 12px;
+  background: #00c2ff;
+  border: 2px solid #14152b;
+  color: #14152b;
+  font-family: 'StreakFont', monospace;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+  margin-top: 8px;
+  margin-bottom: 16px;
+  transition: all 0.15s ease-in-out;
+}
+
+.auth-submit-btn:hover {
+  background: #38bdf8;
+  transform: translateY(-2px);
+}
+
+.auth-subtext {
+  font-family: 'StreakFont', monospace;
+  font-size: 10px;
+  text-align: center;
+  color: #94a3b8;
+  margin-top: 12px;
+}
+
+.auth-subtext a {
+  color: #00c2ff;
+  text-decoration: underline;
+}
+
+.auth-alert-error {
+  background: #ef4444;
+  color: #ffffff;
+  padding: 10px;
+  font-family: 'StreakFont', monospace;
+  font-size: 11px;
+  margin-bottom: 16px;
+  border: 2px solid #7f1d1d;
+  text-align: center;
+}

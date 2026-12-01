@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Login - One Trashy Internship{% endblock %}
+
+{% block page_title %}Login{% endblock %}
+
+{% block content %}
+<div class="auth-box">
+  {% if error %}
+    <div class="auth-alert-error">{{ error }}</div>
+  {% endif %}
+  <form action="{% url 'login' %}" method="POST">
+    {% csrf_token %}
+    <div>
+      <label for="id_username">Username</label>
+      <input type="text" name="username" id="id_username" required autofocus>
+    </div>
+    <div>
+      <label for="id_password">Password</label>
+      <input type="password" name="password" id="id_password" required>
+    </div>
+    <button type="submit" class="auth-submit-btn">Login</button>
+    <div class="auth-subtext">
+      Need an account? <a href="{% url 'join' %}">Join here</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
