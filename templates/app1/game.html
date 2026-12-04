@@ -1,11 +1,26 @@
 {% extends "base.html" %}
-
+{% load static %}
 {% block title %}Game - One Trashy Internship{% endblock %}
-
 {% block page_title %}Game{% endblock %}
-
+{% block page_class %}game-page{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/trash-game.css' %}?v=9">{% endblock %}
 {% block content %}
-<div class="game-container">
-  <span class="game-box-label">game box</span>
+{{ game_progress|json_script:"tg-saved" }}
+{% if user.is_authenticated %}<form hidden id="tg-save" method="post" action="{% url 'save_game' %}">{% csrf_token %}<input name="player" value="{{ user.pk }}"></form>{% endif %}
+<div class="tg-viewport">
+<section id="trash-game" class="tg" tabindex="-1" aria-label="Trash sorting arcade">
+  <button id="tg-pause-button" class="tg-map-button" type="button" hidden>PAUSE</button>
+  <div id="tg-pause" class="tg-pause" role="dialog" aria-modal="true" aria-labelledby="tg-pause-title" hidden>
+    <div class="tg-pause-card"><h2 id="tg-pause-title">PAUSED</h2><button id="tg-resume" type="button">RESUME</button><button id="tg-main-menu" type="button">MAIN MENU</button></div>
+  </div>
+  <div id="tg-map" class="tg-map" hidden></div>
+  <div class="tg-hud"><span id="tg-level"></span><span id="tg-time"></span><span id="tg-progress"></span></div>
+  <div class="tg-item" id="tg-item"><canvas id="tg-art" width="24" height="24" aria-hidden="true"></canvas><strong id="tg-name"></strong></div>
+  <div class="tg-scene" aria-hidden="true"><div class="tg-truck"><i></i><b>WASTE CREW</b></div><div class="tg-worker"><i class="tg-worker-head"></i><i class="tg-worker-body"></i><i class="tg-worker-legs"></i></div><div class="tg-bubble">let's see how you did</div></div>
+  <div class="tg-bins" id="tg-bins"></div>
+  <div class="tg-panel" id="tg-panel" aria-live="polite"></div>
+  <p class="tg-help">SORT WITH 1 · 2 · 3 OR TAP A BIN</p>
+</section>
 </div>
+<script src="{% static 'js/trash-game.js' %}?v=9" defer></script>
 {% endblock %}

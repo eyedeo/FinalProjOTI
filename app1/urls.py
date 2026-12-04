@@ -5,6 +5,7 @@ urlpatterns = [
     path("", views.home, name="home"),
     path("about/", views.about, name="about"),
     path("how-to-play/", views.how_to_play, name="how_to_play"),
+    path("game/progress/", views.save_game, name="save_game"),
     path("game/", views.game, name="game"),
     path("lore/", views.lore, name="lore"),
     path("join/", views.join, name="join"),

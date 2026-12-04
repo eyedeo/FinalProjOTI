@@ -7,8 +7,9 @@
   <title>{% block title %}One Trashy Internship{% endblock %}</title>
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
   <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+  {% block extra_head %}{% endblock %}
 </head>
-<body>
+<body class="{% block page_class %}{% endblock %}">
   {% include "truckmenu/menu.html" %}
 
   <div class="top-auth-link">
