@@ -52,7 +52,8 @@
 .tm[data-state="driving"] .tm-truck-art,
 .tm[data-state="returning"] .tm-truck-art { animation-duration: .22s; }
 
-.tm-truck:hover .tm-truck-art { filter: brightness(1.12); }
+.tm-truck:hover .tm-truck-art,
+.tm-truck.is-hovered .tm-truck-art { filter: brightness(1.12); }
 
 @keyframes tm-bob {
   0%   { transform: translateY(0); }
@@ -133,10 +134,13 @@
 }
 
 .tm-bag:hover .tm-bag-art,
+.tm-bag.is-hovered .tm-bag-art,
 .tm-bag:focus-visible .tm-bag-art,
 .tm-bag:hover .tm-bag-label,
+.tm-bag.is-hovered .tm-bag-label,
 .tm-bag:focus-visible .tm-bag-label { transform: translateY(-4px); }
 .tm-bag:hover .tm-bag-label,
+.tm-bag.is-hovered .tm-bag-label,
 .tm-bag:focus-visible .tm-bag-label { color: var(--tm-accent); }
 .tm-bag:active .tm-bag-art,
 .tm-bag:active .tm-bag-label { transform: translateY(1px); }
