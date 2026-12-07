@@ -1,8 +1,748 @@
 {% extends "base.html" %}
+{% load static %}
+{% load curtains %}
 
 {% block title %}Lore - One Trashy Internship{% endblock %}
 
-{% block page_title %}Lore{% endblock %}
+{% block page_title %}L<button type="button" class="lore-o-btn" id="lore-o-trigger" aria-label="O">O</button>RE{% endblock %}
 
 {% block content %}
+<link rel="stylesheet" href="{% static 'curtains/curtains.css' %}">
+
+<div class="lore-layout">
+  <div class="lore-portrait-slot" aria-hidden="true"></div>
+
+  <div class="lore-scroll-box">
+    <p class="lore-paragraph">
+      The year is 2048, and the job market has officially been lost to AI that we can no longer comprehend. Data centers are everywhere; any real job still held by a few lucky humans is reserved for their offspring (only firstborns). The only financially viable option for those who are wronged by this system seems to be collecting trash and selling it to the AI overlords for recycling (we never made cleaning AIs for some reason).
+    </p>
+    <p class="lore-paragraph">
+      The path that a few years ago seemed to be a solo endeavor has now turned into "trash-optimization companies" (Trops, more commonly) which are composed of garbagemen claiming cleanup territories around the globe and finding new innovative ways to collect and sort more trash efficiently. This is the only job you can get through normal means, but your resume still gets reviewed by AI (although the models are ancient).
+    </p>
+    <p class="lore-paragraph">
+      Our story follows Sponja, an unfortunate younger sibling born 0.002 seconds after his twin Naki, who inherited their dad's solar sales job. Fret not, as Sponja's tremendous effort towards cleaning chores in his youth and the 1893 resumes he sent out have led him to finally get a response from a mid-tier Trop company regarding a possible internship. The next step? 5 rounds of seemingly impossible trash sorting assessments. Will Sponja be able to keep his performance squeaky clean on these tests, or will he lose out on this One Trashy Internship?
+    </p>
+    <p class="lore-psst-hint">psst... hover over the 'o' in "Lore" at the top of the page</p>
+  </div>
+
+  <div class="lore-portrait-slot" aria-hidden="true"></div>
+</div>
+
+<div class="lore-fictional-disclaimer">*fictional</div>
+{% endblock %}
+
+{% block extra_body %}
+<div class="trashcan-assistant" id="trashcan-assistant" aria-hidden="true">
+  <div class="trashcan-dialog-row" id="trashcan-dialog-row">
+    {% include "components/clippy_bubble.html" with text="it seems like you're reading the lore normally. would you like to see the cinematic version?" speed=30 %}
+    <div class="trashcan-options" id="trashcan-options">
+      <button type="button" class="trashcan-option-btn" id="lore-cinematic-yes">Yes</button>
+      <button type="button" class="trashcan-option-btn" id="lore-cinematic-no">No</button>
+    </div>
+  </div>
+  <img src="{% static 'images/trashcan.png' %}" alt="Trash Can" class="trashcan-character">
+</div>
+
+{% curtains rows=64 controls=False %}
+
+<div class="curtain-tip" id="curtain-tip">Tip: click on the glowing words that appear to add them to your dictionary (bottom right)</div>
+
+<button type="button" class="curtain-play-btn" id="curtain-play-btn" aria-label="Play">
+  <img src="{% static 'images/play_btn.png' %}" alt="Play" class="curtain-play-img">
+</button>
+
+<div class="cinematic-stage" id="cinematic-stage">
+  <div class="fire-exit-wrapper" id="fire-exit-wrapper">
+    <div class="fire-exit-prompt" id="fire-exit-prompt">Are you sure?</div>
+    <button type="button" class="fire-exit-btn" id="fire-exit-btn" aria-label="Exit to home">
+      <img src="{% static 'images/exit_sign.png' %}" alt="Exit" class="fire-exit-img">
+    </button>
+    <div class="fire-exit-options" id="fire-exit-options">
+      <a href="{% url 'home' %}" class="trashcan-option-btn">Yes</a>
+      <button type="button" class="trashcan-option-btn" id="fire-exit-no">No</button>
+    </div>
+    <button type="button" class="mute-toggle-btn" id="mute-toggle-btn">Mute</button>
+  </div>
+
+  <div class="cinematic-title-floater" id="cinematic-title-floater">
+    <img src="{% static 'images/title.png' %}" alt="One Trashy Internship" class="cinematic-title-img">
+  </div>
+
+  <div class="cinematic-group-container" id="cinematic-group-container">
+    <div class="cinematic-sentence-item" data-idx="0">
+      The year is 2048, and the job market has officially been lost to AI that we can no longer comprehend.
+    </div>
+    <div class="cinematic-sentence-item" data-idx="1">
+      Data centers are everywhere; any real job still held by a few lucky humans is reserved for their offspring (only firstborns).
+    </div>
+    <div class="cinematic-sentence-item" data-idx="2">
+      The only financially viable option for those who are wronged by this system seems to be collecting trash and selling it to the AI overlords for recycling (we never made cleaning AIs for some reason).
+    </div>
+    <div class="cinematic-sentence-item" data-idx="3">
+      The path that a few years ago seemed to be a solo endeavor has now turned into "trash-optimization companies" (<span class="lore-word lore-gold-word" data-kind="gold" data-term="Trops" data-def="Trash-optimization companies composed of garbagemen claiming cleanup territories around the globe.">Trops</span>, more commonly) which are composed of garbagemen claiming cleanup territories around the globe and finding new innovative ways to collect and sort more trash efficiently.
+    </div>
+    <div class="cinematic-sentence-item" data-idx="4">
+      This is the only job you can get through normal means, but your resume still gets reviewed by AI (although the models are ancient).
+    </div>
+    <div class="cinematic-sentence-item" data-idx="5">
+      Our story follows <span class="lore-word lore-silver-word" data-kind="sponja" data-term="Sponja" data-def="The younger twin born 0.002 seconds after Naki, fighting for a spot at a mid-tier Trop company." data-img="{% static 'images/sponja_portrait.png' %}">Sponja</span>, an unfortunate younger sibling born 0.002 seconds after his twin <span class="lore-word lore-orange-word" data-kind="naki" data-term="Naki" data-def="Sponja's firstborn twin who inherited their dad's solar sales job. Appearance unknown." data-img="{% static 'images/naki_question.png' %}">Naki</span>, who inherited their dad's solar sales job.
+    </div>
+    <div class="cinematic-sentence-item" data-idx="6">
+      Fret not, as <span class="lore-word lore-silver-word" data-kind="sponja" data-term="Sponja" data-def="The younger twin born 0.002 seconds after Naki, fighting for a spot at a mid-tier Trop company." data-img="{% static 'images/sponja_portrait.png' %}">Sponja</span>'s tremendous effort towards cleaning chores in his youth and the 1893 resumes he sent out have led him to finally get a response from a mid-tier <span class="lore-word lore-gold-word" data-kind="gold" data-term="Trops" data-def="Trash-optimization companies composed of garbagemen claiming cleanup territories around the globe.">Trop</span> company regarding a possible internship.
+    </div>
+    <div class="cinematic-sentence-item" data-idx="7">
+      The next step? 5 rounds of seemingly impossible trash sorting assessments.
+    </div>
+    <div class="cinematic-sentence-item" data-idx="8">
+      Will <span class="lore-word lore-silver-word" data-kind="sponja" data-term="Sponja" data-def="The younger twin born 0.002 seconds after Naki, fighting for a spot at a mid-tier Trop company." data-img="{% static 'images/sponja_portrait.png' %}">Sponja</span> be able to keep his performance squeaky clean on these tests, or will he lose out on this One Trashy Internship?
+    </div>
+  </div>
+
+  <button type="button" class="cinematic-next-btn" id="cinematic-next-btn">next</button>
+
+  <div class="trash-piles-container" id="trash-piles-container">
+    <div class="trash-pile-slot" style="left: -4%;">
+      <img src="{% static 'images/trash_pile.png' %}" alt="" class="trash-pile-img">
+    </div>
+    <div class="trash-pile-slot" id="pile-speaker-1" style="left: 11%;">
+      <div class="pile-bubble-wrap" id="pile-bubble-wrap-1">
+        {% include "components/clippy_bubble.html" with text="are you gonna go play or just look at us" speed=30 tail="right" %}
+      </div>
+      <img src="{% static 'images/trash_pile.png' %}" alt="" class="trash-pile-img">
+    </div>
+    <div class="trash-pile-slot" id="pile-angry" style="left: 27%;">
+      <img src="{% static 'images/trash_pile.png' %}" alt="" class="trash-pile-img">
+    </div>
+    <div class="trash-pile-slot" style="left: 42%;">
+      <img src="{% static 'images/trash_pile.png' %}" alt="" class="trash-pile-img">
+    </div>
+    <div class="trash-pile-slot" id="pile-speaker-2" style="left: 56%;">
+      <div class="pile-bubble-wrap" id="pile-bubble-wrap-2">
+        {% include "components/clippy_bubble.html" with text="i knew i shouldve changed into something more flattering before i left the house..." speed=30 tail="right" %}
+      </div>
+      <img src="{% static 'images/trash_pile.png' %}" alt="" class="trash-pile-img">
+    </div>
+    <div class="trash-pile-slot" style="left: 71%;">
+      <img src="{% static 'images/trash_pile.png' %}" alt="" class="trash-pile-img">
+    </div>
+    <div class="trash-pile-slot" style="left: 84%;">
+      <img src="{% static 'images/trash_pile.png' %}" alt="" class="trash-pile-img">
+    </div>
+  </div>
+
+  <div class="lore-fictional-disclaimer" id="cinematic-fictional-disclaimer">*fictional</div>
+
+  <div class="dictionary-widget" id="dictionary-widget">
+    <div class="dictionary-panel" id="dictionary-panel">
+      <div class="dictionary-panel-title">Lore Dictionary</div>
+      <div id="dictionary-entries">
+        <div class="dictionary-empty">Click glowing words in the story to collect them!</div>
+      </div>
+    </div>
+    <button type="button" class="dictionary-btn" id="dictionary-btn" aria-label="Open Lore Dictionary">
+      <img src="{% static 'images/dictionary.png' %}" alt="Dictionary" class="dictionary-icon">
+    </button>
+    <div class="dictionary-counter-label">Words: <span id="dictionary-count">0</span> / 3</div>
+  </div>
+</div>
+
+<img src="{% static 'images/pixel_cursor.png' %}" alt="" class="angry-pixel-cursor" id="angry-pixel-cursor">
+
+<script>
+(function () {
+  var trigger = document.getElementById('lore-o-trigger');
+  var assistant = document.getElementById('trashcan-assistant');
+  var dialogRow = document.getElementById('trashcan-dialog-row');
+  var trashcanOptions = document.getElementById('trashcan-options');
+  var yesBtn = document.getElementById('lore-cinematic-yes');
+  var noBtn = document.getElementById('lore-cinematic-no');
+  var bubble = assistant ? assistant.querySelector('.clippy-bubble') : null;
+
+  var curtainsClose = document.getElementById('curtains-close');
+  var curtainsOpen = document.getElementById('curtains-open');
+  var curtainTip = document.getElementById('curtain-tip');
+  var playBtn = document.getElementById('curtain-play-btn');
+  var titleFloater = document.getElementById('cinematic-title-floater');
+  var sentenceEls = Array.prototype.slice.call(document.querySelectorAll('.cinematic-sentence-item'));
+  var nextBtn = document.getElementById('cinematic-next-btn');
+  var cinematicDisclaimer = document.getElementById('cinematic-fictional-disclaimer');
+  var dictBtn = document.getElementById('dictionary-btn');
+  var dictPanel = document.getElementById('dictionary-panel');
+  var dictEntries = document.getElementById('dictionary-entries');
+  var dictCount = document.getElementById('dictionary-count');
+
+  var fireExitBtn = document.getElementById('fire-exit-btn');
+  var fireExitPrompt = document.getElementById('fire-exit-prompt');
+  var fireExitOptions = document.getElementById('fire-exit-options');
+  var fireExitNo = document.getElementById('fire-exit-no');
+  var muteBtn = document.getElementById('mute-toggle-btn');
+
+  var pilesContainer = document.getElementById('trash-piles-container');
+  var pileWrap1 = document.getElementById('pile-bubble-wrap-1');
+  var pileWrap2 = document.getElementById('pile-bubble-wrap-2');
+  var pileBubble1 = pileWrap1 ? pileWrap1.querySelector('.clippy-bubble') : null;
+  var pileBubble2 = pileWrap2 ? pileWrap2.querySelector('.clippy-bubble') : null;
+  var pileAngry = document.getElementById('pile-angry');
+  var angryCursor = document.getElementById('angry-pixel-cursor');
+
+  var popAudio = new Audio("{% static 'audio/trashcan_pop.m4a' %}");
+  var collectAudio = new Audio("{% static 'audio/word_collect.mp3' %}");
+  var sureAudio = new Audio("{% static 'audio/are_you_sure.mp3' %}");
+  var angryAudio = new Audio("{% static 'audio/angry_growl.mp3' %}");
+  var stoneAudio = new Audio("{% static 'audio/stone_move.mp3' %}");
+  var clickAudio = new Audio("{% static 'audio/mouse_click.mp3' %}");
+  var musicAudio = new Audio("{% static 'audio/cinematic_music.mp3' %}");
+  musicAudio.loop = true;
+  musicAudio.volume = 0.75;
+  var scratchAudio = new Audio("{% static 'audio/record_scratch.mp3' %}");
+
+  var active = false;
+  var bubbleTimer = null;
+  var isCrawlPaused = false;
+  var musicStopped = false;
+  var endingStarted = false;
+  var collectedTerms = {};
+
+  var groups = [[0, 1], [2, 3], [4, 5], [6, 7], [8]];
+  var currentGroupIdx = 0;
+
+  var pileScales = [1.12, 1.28, 1.06, 1.36, 1.18, 1.32, 1.14];
+  document.querySelectorAll('.trash-pile-slot').forEach(function (slot, idx) {
+    var scale = pileScales[idx % pileScales.length];
+    var img = slot.querySelector('.trash-pile-img');
+    if (img) {
+      img.style.setProperty('--pile-scale', scale);
+    }
+    slot.style.zIndex = String(1 + (idx % 3));
+  });
+
+  function playSound(audio) {
+    try {
+      audio.currentTime = 0;
+      audio.play().catch(function () {});
+    } catch (e) {}
+  }
+
+  function clearBubble(b) {
+    if (!b) return;
+    clearInterval(b._t);
+    b.innerHTML = '';
+    b.classList.remove('is-done');
+  }
+
+  function resetBubble() {
+    clearBubble(bubble);
+    if (trashcanOptions) {
+      trashcanOptions.classList.remove('is-visible');
+    }
+  }
+
+  if (bubble && trashcanOptions) {
+    var observer = new MutationObserver(function () {
+      if (active && bubble.classList.contains('is-done')) {
+        trashcanOptions.classList.add('is-visible');
+      }
+    });
+    observer.observe(bubble, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    setTimeout(function () {
+      resetBubble();
+      clearBubble(pileBubble1);
+      clearBubble(pileBubble2);
+    }, 0);
+  });
+
+  if (trigger && assistant && dialogRow && bubble) {
+    trigger.addEventListener('click', function () {
+      if (active) {
+        return;
+      }
+      active = true;
+      clearTimeout(bubbleTimer);
+      dialogRow.classList.remove('is-open');
+      resetBubble();
+      playSound(popAudio);
+      assistant.classList.add('is-visible');
+      assistant.setAttribute('aria-hidden', 'false');
+
+      bubbleTimer = setTimeout(function () {
+        if (!active) return;
+        dialogRow.classList.add('is-open');
+        if (window.ClippyBubble) {
+          window.ClippyBubble.type(bubble);
+        }
+      }, 650);
+    });
+  }
+
+  if (noBtn && assistant && dialogRow) {
+    noBtn.addEventListener('click', function () {
+      clearTimeout(bubbleTimer);
+      active = false;
+      dialogRow.classList.remove('is-open');
+      resetBubble();
+      playSound(popAudio);
+      assistant.classList.remove('is-visible');
+      assistant.setAttribute('aria-hidden', 'true');
+    });
+  }
+
+  if (yesBtn && curtainsClose && playBtn) {
+    yesBtn.addEventListener('click', function () {
+      clearTimeout(bubbleTimer);
+      active = false;
+      dialogRow.classList.remove('is-open');
+      resetBubble();
+      assistant.classList.remove('is-visible');
+      playSound(musicAudio);
+      document.documentElement.classList.add('cinematic-locked');
+      document.body.classList.add('cinematic-locked');
+      curtainsClose.checked = true;
+
+      setTimeout(function () {
+        document.body.classList.add('cinematic-active');
+        if (curtainTip) {
+          curtainTip.classList.add('is-visible');
+        }
+        setTimeout(function () {
+          playBtn.classList.add('is-visible');
+        }, 1500);
+      }, 2500);
+    });
+  }
+
+  if (muteBtn) {
+    muteBtn.addEventListener('click', function () {
+      musicAudio.muted = !musicAudio.muted;
+      muteBtn.textContent = musicAudio.muted ? 'Unmute' : 'Mute';
+    });
+  }
+
+  function scrollElementY(el, startY, endY, speedPxPerSec, centeredX, onFrame, onDone) {
+    var y = startY;
+    var lastTime = null;
+    function setPos(val) {
+      el.style.transform = centeredX ? ('translate(-50%, ' + val + 'px)') : ('translateY(' + val + 'px)');
+    }
+    setPos(y);
+    function step(ts) {
+      if (!lastTime) lastTime = ts;
+      var dt = (ts - lastTime) / 1000;
+      lastTime = ts;
+      if (!isCrawlPaused) {
+        y -= speedPxPerSec * dt;
+        if (y <= endY) {
+          y = endY;
+          setPos(y);
+          if (onFrame) onFrame(y);
+          if (onDone) onDone();
+          return;
+        }
+        setPos(y);
+        if (onFrame) onFrame(y);
+      }
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function showGroup(groupIdx) {
+    currentGroupIdx = groupIdx;
+    var pair = groups[groupIdx];
+    var el1 = sentenceEls[pair[0]];
+    var el2 = pair.length > 1 ? sentenceEls[pair[1]] : null;
+
+    var startY = window.innerHeight + 40;
+    var h1 = el1.offsetHeight || 90;
+    var h2 = el2 ? (el2.offsetHeight || 90) : 0;
+    var gap = 40;
+    var totalH = el2 ? (h1 + gap + h2) : h1;
+    var restY1 = Math.max(90, Math.round((window.innerHeight - totalH) / 2 - 20));
+    var restY2 = restY1 + h1 + gap;
+
+    scrollElementY(el1, startY, restY1, 180, false, null, function () {
+      if (el2) {
+        scrollElementY(el2, startY, restY2, 180, false, null, function () {
+          if (nextBtn) nextBtn.classList.add('is-visible');
+        });
+      } else {
+        if (nextBtn) nextBtn.classList.add('is-visible');
+      }
+    });
+  }
+
+  function scrollTrashPilesUp() {
+    if (!pilesContainer) return;
+    var startY = window.innerHeight + 30;
+    var targetY = window.innerHeight - pilesContainer.offsetHeight;
+    scrollElementY(pilesContainer, startY, targetY, 160, false, function () {
+      var r = pilesContainer.getBoundingClientRect();
+      if (!musicStopped && r.top <= window.innerHeight - 25) {
+        musicStopped = true;
+        musicAudio.pause();
+        playSound(scratchAudio);
+      }
+    }, function () {
+      startEndingSequence();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', function () {
+      if (!nextBtn.classList.contains('is-visible')) return;
+      nextBtn.classList.remove('is-visible');
+
+      var pair = groups[currentGroupIdx];
+      var el1 = sentenceEls[pair[0]];
+      var el2 = pair.length > 1 ? sentenceEls[pair[1]] : null;
+
+      var y1 = el1.getBoundingClientRect().top;
+      scrollElementY(el1, y1, -el1.offsetHeight - 60, 210, false, null, null);
+      if (el2) {
+        var y2 = el2.getBoundingClientRect().top;
+        scrollElementY(el2, y2, -el2.offsetHeight - 60, 210, false, null, null);
+      }
+
+      if (currentGroupIdx + 1 < groups.length) {
+        setTimeout(function () {
+          showGroup(currentGroupIdx + 1);
+        }, 420);
+      } else {
+        setTimeout(function () {
+          scrollTrashPilesUp();
+        }, 450);
+      }
+    });
+  }
+
+  function startCinematicSequence() {
+    if (!titleFloater) {
+      showGroup(0);
+      return;
+    }
+    var startY = window.innerHeight + 20;
+    var titleH = titleFloater.offsetHeight || 220;
+    var startedGroup = false;
+    scrollElementY(titleFloater, startY, -titleH - 60, 170, true, function (y) {
+      if (!startedGroup && y <= window.innerHeight * 0.25) {
+        startedGroup = true;
+        showGroup(0);
+      }
+    }, null);
+  }
+
+  if (playBtn && curtainsOpen) {
+    playBtn.addEventListener('click', function () {
+      if (curtainTip) {
+        curtainTip.classList.remove('is-visible');
+      }
+      playBtn.classList.remove('is-visible');
+      curtainsOpen.checked = true;
+      setTimeout(function () {
+        if (cinematicDisclaimer) {
+          cinematicDisclaimer.classList.add('is-visible');
+        }
+        startCinematicSequence();
+      }, 1750);
+    });
+  }
+
+  function updateCursorHover(cx, cy) {
+    var targets = document.querySelectorAll('#truck-menu .tm-truck, #truck-menu .tm-bag');
+    targets.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      var hit = r.width > 0 && r.height > 0 && cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom;
+      if (hit) {
+        el.classList.add('is-hovered');
+      } else {
+        el.classList.remove('is-hovered');
+      }
+    });
+  }
+
+  function showPileBubble(wrapEl, bubbleEl, onDone) {
+    if (!wrapEl || !bubbleEl) {
+      if (onDone) onDone();
+      return;
+    }
+    clearBubble(bubbleEl);
+    wrapEl.classList.add('is-open');
+    if (window.ClippyBubble) {
+      window.ClippyBubble.type(bubbleEl);
+    }
+    var checkDone = setInterval(function () {
+      if (bubbleEl.classList.contains('is-done')) {
+        clearInterval(checkDone);
+        setTimeout(function () {
+          wrapEl.classList.remove('is-open');
+          setTimeout(function () {
+            clearBubble(bubbleEl);
+            if (onDone) onDone();
+          }, 250);
+        }, 2000);
+      }
+    }, 100);
+  }
+
+  function animateCursorTo(startX, startY, endX, endY, duration, spin, onDone) {
+    if (!angryCursor) return;
+    angryCursor.classList.add('is-visible');
+    var startTime = null;
+    function frame(ts) {
+      if (!startTime) startTime = ts;
+      var p = Math.min(1, (ts - startTime) / duration);
+      var ease = 1 - Math.pow(1 - p, 2);
+      var swirl = spin ? Math.sin(p * Math.PI * 3) * (1 - p) * 65 : 0;
+      var cx = startX + (endX - startX) * ease + swirl;
+      var cy = startY + (endY - startY) * ease - (spin ? Math.sin(p * Math.PI) * 45 : 0);
+      var angle = spin ? p * 1080 : 0;
+      angryCursor.style.left = cx + 'px';
+      angryCursor.style.top = cy + 'px';
+      angryCursor.style.transform = 'rotate(' + angle + 'deg)';
+      updateCursorHover(cx, cy);
+      if (p < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        angryCursor.style.transform = 'rotate(0deg)';
+        updateCursorHover(endX, endY);
+        if (onDone) onDone();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function triggerAngryTakeover() {
+    if (!pileAngry || !angryCursor) return;
+    pileAngry.classList.add('is-angry');
+    playSound(angryAudio);
+
+    setTimeout(function () {
+      var pRect = pileAngry.getBoundingClientRect();
+      var startX = pRect.left + pRect.width / 2;
+      var startY = pRect.top + 40;
+      var menuTargetX = 56;
+      var menuTargetY = 46;
+
+      animateCursorTo(startX, startY, menuTargetX, menuTargetY, 1500, true, function () {
+        document.body.classList.add('cinematic-menu-yanked');
+        playSound(stoneAudio);
+
+        setTimeout(function () {
+          var truckBtn = document.querySelector('#truck-menu .tm-truck');
+          var tRect = truckBtn ? truckBtn.getBoundingClientRect() : { left: 40, top: 30, width: 60, height: 40 };
+          var clickX = tRect.left + tRect.width / 2;
+          var clickY = tRect.top + tRect.height / 2;
+
+          animateCursorTo(menuTargetX, menuTargetY, clickX, clickY, 220, false, function () {
+            playSound(clickAudio);
+            if (truckBtn) truckBtn.click();
+
+            setTimeout(function () {
+              var gameBag = document.querySelector('#truck-menu .tm-bag[href="/game/"]');
+              var gRect = gameBag ? gameBag.getBoundingClientRect() : { left: 40, top: 320, width: 80, height: 60 };
+              var gameX = gRect.left + gRect.width / 2;
+              var gameY = gRect.top + gRect.height / 2;
+
+              animateCursorTo(clickX, clickY, gameX, gameY, 550, false, function () {
+                playSound(clickAudio);
+                setTimeout(function () {
+                  window.location.href = '/game/';
+                }, 260);
+              });
+            }, 1550);
+          });
+        }, 900);
+      });
+    }, 1000);
+  }
+
+  function startEndingSequence() {
+    if (endingStarted) return;
+    endingStarted = true;
+
+    setTimeout(function () {
+      showPileBubble(pileWrap1, pileBubble1, function () {
+        setTimeout(function () {
+          showPileBubble(pileWrap2, pileBubble2, function () {
+            setTimeout(function () {
+              triggerAngryTakeover();
+            }, 3000);
+          });
+        }, 350);
+      });
+    }, 450);
+  }
+
+  if (fireExitBtn && fireExitPrompt && fireExitOptions) {
+    fireExitBtn.addEventListener('click', function () {
+      if (!fireExitOptions.classList.contains('is-open')) {
+        playSound(sureAudio);
+        fireExitPrompt.classList.add('is-open');
+        fireExitOptions.classList.add('is-open');
+        isCrawlPaused = true;
+      }
+    });
+  }
+
+  if (fireExitNo && fireExitPrompt && fireExitOptions) {
+    fireExitNo.addEventListener('click', function () {
+      fireExitPrompt.classList.remove('is-open');
+      fireExitOptions.classList.remove('is-open');
+      isCrawlPaused = false;
+    });
+  }
+
+  if (dictBtn && dictPanel) {
+    dictBtn.addEventListener('click', function () {
+      dictPanel.classList.toggle('is-open');
+    });
+  }
+
+  function renderDictionary() {
+    var keys = Object.keys(collectedTerms);
+    dictCount.textContent = keys.length;
+    if (keys.length === 0) {
+      dictEntries.innerHTML = '<div class="dictionary-empty">Click glowing words in the story to collect them!</div>';
+      return;
+    }
+    dictEntries.innerHTML = '';
+    keys.forEach(function (term) {
+      var item = collectedTerms[term];
+      var entry = document.createElement('div');
+      entry.className = 'dictionary-entry';
+
+      if (item.img) {
+        var thumb = document.createElement('img');
+        thumb.src = item.img;
+        thumb.alt = term;
+        thumb.className = 'dictionary-entry-thumb';
+        entry.appendChild(thumb);
+      }
+
+      var textWrap = document.createElement('div');
+      var t = document.createElement('div');
+      t.className = 'dictionary-entry-term';
+      t.textContent = term;
+      var d = document.createElement('div');
+      d.className = 'dictionary-entry-def';
+      d.textContent = item.def;
+      textWrap.appendChild(t);
+      textWrap.appendChild(d);
+      entry.appendChild(textWrap);
+      dictEntries.appendChild(entry);
+    });
+  }
+
+  function bounceDictionary() {
+    if (!dictBtn) return;
+    dictBtn.classList.remove('is-bouncing');
+    void dictBtn.offsetWidth;
+    dictBtn.classList.add('is-bouncing');
+  }
+
+  function flyToDictionary(sourceEl, kind, imgSrc) {
+    if (!dictBtn) return;
+    var srcRect = sourceEl.getBoundingClientRect();
+    var dstRect = dictBtn.getBoundingClientRect();
+    var startX = srcRect.left + srcRect.width / 2;
+    var startY = srcRect.top + srcRect.height / 2;
+    var endX = dstRect.left + dstRect.width / 2;
+    var endY = dstRect.top + dstRect.height / 2;
+    var dx = endX - startX;
+    var dy = endY - startY;
+
+    var flyer;
+    if (imgSrc) {
+      flyer = document.createElement('img');
+      flyer.src = imgSrc;
+      flyer.className = 'flying-img-clone';
+      flyer.style.left = (startX - 28) + 'px';
+      flyer.style.top = (startY - 28) + 'px';
+    } else {
+      flyer = document.createElement('span');
+      flyer.className = 'flying-word-clone';
+      flyer.textContent = sourceEl.textContent;
+      flyer.style.left = srcRect.left + 'px';
+      flyer.style.top = srcRect.top + 'px';
+    }
+    document.body.appendChild(flyer);
+
+    requestAnimationFrame(function () {
+      flyer.style.transform = 'translate(' + dx + 'px, ' + dy + 'px) scale(0.45)';
+      flyer.style.opacity = '0.25';
+    });
+
+    var sparkColor = '#ffd700';
+    if (kind === 'sponja') sparkColor = '#e2e8f0';
+    else if (kind === 'naki') sparkColor = '#fb923c';
+
+    for (var i = 0; i < 12; i++) {
+      (function (idx) {
+        var spark = document.createElement('span');
+        spark.className = 'pixel-spark';
+        spark.style.background = sparkColor;
+        spark.style.boxShadow = '0 0 8px ' + sparkColor + ', 0 0 14px #ffffff';
+        var ox = (Math.random() - 0.5) * 32;
+        var oy = (Math.random() - 0.5) * 24;
+        spark.style.left = (startX + ox) + 'px';
+        spark.style.top = (startY + oy) + 'px';
+        document.body.appendChild(spark);
+
+        setTimeout(function () {
+          spark.style.transform = 'translate(' + (dx - ox) + 'px, ' + (dy - oy) + 'px) scale(0.3)';
+          spark.style.opacity = '0';
+        }, idx * 20);
+
+        setTimeout(function () {
+          spark.remove();
+        }, 720 + idx * 20);
+      })(i);
+    }
+
+    setTimeout(function () {
+      flyer.remove();
+      bounceDictionary();
+      if (imgSrc) {
+        var dRect = dictBtn.getBoundingClientRect();
+        var jumper = document.createElement('img');
+        jumper.src = imgSrc;
+        jumper.className = 'dict-jump-icon';
+        jumper.style.left = (dRect.left + dRect.width / 2) + 'px';
+        jumper.style.top = (dRect.top - 10) + 'px';
+        document.body.appendChild(jumper);
+        setTimeout(function () {
+          jumper.remove();
+        }, 1180);
+      }
+    }, 640);
+  }
+
+  var loreWords = document.querySelectorAll('.lore-word');
+  loreWords.forEach(function (wordEl) {
+    wordEl.addEventListener('click', function () {
+      var term = wordEl.dataset.term;
+      if (!term || collectedTerms[term]) {
+        return;
+      }
+      var def = wordEl.dataset.def;
+      var kind = wordEl.dataset.kind;
+      var imgSrc = wordEl.dataset.img || null;
+
+      collectedTerms[term] = { def: def, img: imgSrc };
+      playSound(collectAudio);
+
+      document.querySelectorAll('.lore-word').forEach(function (other) {
+        if (other.dataset.term === term) {
+          other.classList.add('is-collected');
+        }
+      });
+
+      flyToDictionary(wordEl, kind, imgSrc);
+      setTimeout(renderDictionary, 640);
+    });
+  });
+})();
+</script>
 {% endblock %}

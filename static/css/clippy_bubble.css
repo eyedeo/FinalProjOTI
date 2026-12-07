@@ -1,0 +1,16 @@
+.clippy-bubble {
+  position: relative; display: inline-block; max-width: 260px; margin-bottom: 14px;
+  padding: 10px 12px; background: #ffffe1; color: #000;
+  border: 1px solid #000; border-radius: 8px; box-shadow: 2px 2px 0 rgba(0,0,0,.25);
+  font: 14px/1.35 "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive; min-height: 1.35em;
+}
+.clippy-bubble::before, .clippy-bubble::after {
+  content: ""; position: absolute; left: 28px; border-style: solid; border-color: transparent;
+}
+.clippy-bubble::before { bottom: -13px; border-width: 13px 9px 0 0; border-top-color: #000; }
+.clippy-bubble::after  { bottom: -11px; left: 29px; border-width: 11px 8px 0 0; border-top-color: #ffffe1; }
+.clippy-bubble.tail-right::before { left: auto; right: 28px; border-width: 13px 0 0 9px; }
+.clippy-bubble.tail-right::after  { left: auto; right: 29px; border-width: 11px 0 0 8px; }
+.clippy-bubble__cursor { opacity: .6; animation: clippy-blink 1s steps(1) infinite; }
+.clippy-bubble.is-done .clippy-bubble__cursor { display: none; }
+@keyframes clippy-blink { 50% { opacity: 0; } }

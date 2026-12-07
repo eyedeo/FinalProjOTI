@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "bootstrap4",
     "app1",
+    "curtains",
 ]
 
 MIDDLEWARE = [

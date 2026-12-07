@@ -1,0 +1,94 @@
+.crt-radio { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+
+.crt { --n: 64; position: fixed; inset: 0; z-index: var(--crt-z, 9999); pointer-events: none; overflow: hidden; }
+.crt-panel { position: absolute; top: 0; bottom: 0; width: 58%; }
+.crt-left  { left: 0; }
+.crt-right { right: 0; z-index: 2; }
+
+.crt-row {
+  position: absolute; left: 0; width: 100%;
+  top: calc(var(--i) * 100% / var(--n));
+  height: calc(100% / var(--n) + 1px);
+  --a: calc(.35 + var(--i) / var(--n));
+  box-sizing: border-box;
+  background: repeating-linear-gradient(90deg,
+    #6e0812 0 16px, #9b0f1d 16px 32px, #c8182a 32px 48px, #e0283a 48px 56px, #c8182a 56px 64px, #9b0f1d 64px 80px);
+}
+.crt-left  .crt-row { transform: translateX(-105%); border-right: 8px solid #3d0409; }
+.crt-right .crt-row { transform: translateX(105%);  border-left: 8px solid #3d0409; box-shadow: -8px 0 0 #00000059; }
+
+.crt-row::before { content: ""; position: absolute; top: 0; bottom: 0; width: 40vw; background: inherit; }
+.crt-left  .crt-row::before { right: 100%; }
+.crt-right .crt-row::before { left: 100%; }
+
+.crt-row::after {
+  content: ""; position: absolute; inset: 0;
+  background: conic-gradient(#0000 25%, #00000026 0 50%, #0000 0 75%, #00000026 0) 0 0 / 8px 8px;
+}
+
+@keyframes crt-closeL {
+  0%   { transform: translateX(-105%); }
+  55%  { transform: translateX(0); }
+  68%  { transform: translateX(calc(var(--a) * 9%)); }
+  80%  { transform: translateX(calc(var(--a) * -4%)); }
+  90%  { transform: translateX(calc(var(--a) * 2%)); }
+  100% { transform: translateX(0); }
+}
+@keyframes crt-closeR {
+  0%   { transform: translateX(105%); }
+  55%  { transform: translateX(0); }
+  68%  { transform: translateX(calc(var(--a) * -9%)); }
+  80%  { transform: translateX(calc(var(--a) * 4%)); }
+  90%  { transform: translateX(calc(var(--a) * -2%)); }
+  100% { transform: translateX(0); }
+}
+@keyframes crt-edgeL {
+  0%, 50%, 100% { transform: translateX(0); }
+  25% { transform: translateX(calc(var(--a) * 3%)); }
+  75% { transform: translateX(calc(var(--a) * -2%)); }
+}
+@keyframes crt-edgeR {
+  0%, 50%, 100% { transform: translateX(0); }
+  25% { transform: translateX(calc(var(--a) * -3%)); }
+  75% { transform: translateX(calc(var(--a) * 2%)); }
+}
+@keyframes crt-openL {
+  0%   { transform: translateX(0); }
+  14%  { transform: translateX(calc(var(--a) * 5%)); }
+  100% { transform: translateX(-105%); }
+}
+@keyframes crt-openR {
+  0%   { transform: translateX(0); }
+  14%  { transform: translateX(calc(var(--a) * -5%)); }
+  100% { transform: translateX(105%); }
+}
+
+#curtains-close:checked ~ .crt .crt-left .crt-row {
+  animation: crt-closeL 1.6s steps(6) calc(var(--i) * 900ms / var(--n)) both,
+             crt-edgeL 2.4s steps(6) calc(1.7s + var(--i) * 1800ms / var(--n)) infinite;
+}
+#curtains-close:checked ~ .crt .crt-right .crt-row {
+  animation: crt-closeR 1.6s steps(6) calc(var(--i) * 900ms / var(--n)) both,
+             crt-edgeR 2.4s steps(6) calc(1.7s + var(--i) * 1800ms / var(--n)) infinite;
+}
+#curtains-open:checked ~ .crt .crt-left .crt-row  { animation: crt-openL 1.4s steps(6) calc(var(--i) * 900ms / var(--n)) both; }
+#curtains-open:checked ~ .crt .crt-right .crt-row { animation: crt-openR 1.4s steps(6) calc(var(--i) * 900ms / var(--n)) both; }
+
+.crt-controls { position: fixed; left: 0; right: 0; bottom: 0; z-index: calc(var(--crt-z, 9999) + 1); display: flex; justify-content: center;
+                padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+.crt-btn {
+  cursor: pointer; user-select: none; font: inherit; font-weight: bold; text-transform: uppercase; letter-spacing: 2px;
+  padding: 12px 22px; background: var(--crt-btn-bg, #2a1a14); color: var(--crt-btn-fg, #f3ead8);
+  box-shadow: 4px 4px 0 #c8182a; border: 0;
+}
+.crt-btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 #c8182a; }
+.crt-btn-open { display: none; }
+#curtains-close:checked ~ .crt-controls .crt-btn-close { display: none; }
+#curtains-close:checked ~ .crt-controls .crt-btn-open  { display: inline-block; }
+#curtains-close:focus-visible ~ .crt-controls .crt-btn-close,
+#curtains-open:focus-visible ~ .crt-controls .crt-btn-open { outline: 3px dashed #c8182a; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  #curtains-close:checked ~ .crt .crt-row { animation: none; transform: translateX(0); }
+  #curtains-open:checked ~ .crt .crt-row { animation: none; }
+}

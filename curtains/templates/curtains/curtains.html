@@ -1,0 +1,10 @@
+<input class="crt-radio" type="radio" name="curtains" id="curtains-close" aria-label="Close curtains">
+<input class="crt-radio" type="radio" name="curtains" id="curtains-open" aria-label="Open curtains">
+<div class="crt" style="--n:{{ n }}" aria-hidden="true">
+  <div class="crt-panel crt-left">{% for i in rows %}<div class="crt-row" style="--i:{{ i }}"></div>{% endfor %}</div>
+  <div class="crt-panel crt-right">{% for i in rows %}<div class="crt-row" style="--i:{{ i }}"></div>{% endfor %}</div>
+</div>
+{% if controls %}<div class="crt-controls">
+  <label class="crt-btn crt-btn-close" for="curtains-close">Close curtains</label>
+  <label class="crt-btn crt-btn-open" for="curtains-open">Open curtains</label>
+</div>{% endif %}
