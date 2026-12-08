@@ -86,7 +86,7 @@
 #curtains-close:checked ~ .crt-controls .crt-btn-close { display: none; }
 #curtains-close:checked ~ .crt-controls .crt-btn-open  { display: inline-block; }
 #curtains-close:focus-visible ~ .crt-controls .crt-btn-close,
-#curtains-open:focus-visible ~ .crt-controls .crt-btn-open { outline: 3px dashed #c8182a; outline-offset: 4px; }
+#curtains-open:focus-visible ~ .crt-controls .crt-btn-open { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
   #curtains-close:checked ~ .crt .crt-row { animation: none; transform: translateX(0); }

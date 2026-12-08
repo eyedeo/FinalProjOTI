@@ -2,7 +2,7 @@ import math
 from django.http import JsonResponse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
-from .models import LevelBest
+from .models import LevelBest, LevelConfig, WasteCategory
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.http import HttpResponse
@@ -12,7 +12,8 @@ def home(request):
     return render(request, 'app1/home.html')
 
 def about(request):
-    return render(request, 'app1/about.html')
+    categories = WasteCategory.objects.prefetch_related('items').order_by('bin_index')
+    return render(request, 'app1/about.html', {'categories': categories})
 
 def how_to_play(request):
     return render(request, 'app1/how_to_play.html')
@@ -25,7 +26,7 @@ def game_progress(user):
             stars = sum(best.accuracy >= threshold for threshold in (70, 80, 90))
             levels[best.level] = {'accuracy': best.accuracy, 'stars': stars}
             if stars and best.level == unlocked:
-                unlocked = min(20, unlocked + 1)
+                unlocked = min(11, unlocked + 1)
     return {'highestUnlocked': unlocked, 'levels': levels}
 
 
@@ -46,10 +47,20 @@ def save_game(request):
     if not (1 <= level <= game_progress(request.user)['highestUnlocked']
             and math.isfinite(accuracy) and 0 <= accuracy <= 100):
         return JsonResponse({'error': 'Invalid result'}, status=400)
-    best, created = LevelBest.objects.get_or_create(user=request.user, level=level,
-                                                   defaults={'accuracy': accuracy})
+    level_cfg = LevelConfig.objects.filter(number=level).first()
+    best, created = LevelBest.objects.get_or_create(
+        user=request.user,
+        level=level,
+        defaults={'accuracy': accuracy, 'level_config': level_cfg},
+    )
     if not created:
-        LevelBest.objects.filter(pk=best.pk, accuracy__lt=accuracy).update(accuracy=accuracy)
+        updates = {}
+        if best.accuracy < accuracy:
+            updates['accuracy'] = accuracy
+        if level_cfg and best.level_config_id != level_cfg.id:
+            updates['level_config'] = level_cfg
+        if updates:
+            LevelBest.objects.filter(pk=best.pk).update(**updates)
     return JsonResponse(game_progress(request.user))
 
 def lore(request):
