@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}One Trashy Internship{% endblock %}</title>
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=11">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=25">
   <link rel="stylesheet" href="{% static 'css/clippy_bubble.css' %}">
   <script src="{% static 'js/clippy_bubble.js' %}" defer></script>
   {% block extra_head %}{% endblock %}
@@ -14,12 +14,13 @@
 <body class="{% block page_class %}{% endblock %}">
   {% include "truckmenu/menu.html" %}
 
-  <div class="top-auth-link">
+  <div class="top-auth-link d-flex align-items-center">
     {% if user.is_authenticated %}
       <span class="auth-user-greeting">{{ user.username }}</span>
-      <a href="{% url 'logout' %}">Logout</a>
+      <a class="btn btn-sm" href="{% url 'logout' %}">Logout</a>
     {% else %}
-      <a href="{% url 'login' %}">Login</a>
+      <a class="btn btn-sm" href="{% url 'join' %}">Join</a>
+      <a class="btn btn-sm" href="{% url 'login' %}">Login</a>
     {% endif %}
   </div>
 

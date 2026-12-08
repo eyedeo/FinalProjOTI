@@ -14,7 +14,13 @@
   top: 12px;
   left: 12px;
   z-index: 1000;
-  font-family: 'StreakFont', 'Press Start 2P', 'Courier New', monospace;
+  display: block;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-family: 'ADDSBP', 'StreakFont', 'Press Start 2P', 'Courier New', monospace;
+  font-synthesis: none;
+  font-weight: normal;
   image-rendering: pixelated;
   -webkit-font-smoothing: none;
 }
@@ -22,6 +28,7 @@
 
 .tm [data-sprite] svg { display: block; width: 100%; height: 100%; }
 
+.tm-truck.navbar-toggler,
 .tm-truck {
   position: relative;
   display: flex;
@@ -35,6 +42,7 @@
   border: 0;
   color: inherit;
   font: inherit;
+  line-height: 1;
   cursor: pointer;
   transform: translateX(0);
   transition: transform .65s steps(13, end);
@@ -42,7 +50,7 @@
 }
 .tm.is-out .tm-truck { transform: translateX(var(--tm-drive)); }
 
-.tm-truck:focus-visible { outline: 3px dashed var(--tm-ink); outline-offset: 6px; }
+.tm-truck:focus, .tm-truck:focus-visible { outline: none; }
 
 .tm-truck-art {
   width: var(--tm-truck-w);
@@ -91,16 +99,27 @@
   100% { opacity: 0; transform: translate(-22px, -14px) scale(1.5); }
 }
 
+.tm-bags.navbar-collapse,
 .tm-bags {
   position: absolute;
   top: calc(var(--tm-truck-h) + 8px + 28px + 14px);
   left: 0;
   width: var(--tm-bag-w);
   height: 0;
+  flex-basis: auto;
+  flex-grow: 0;
   margin: 0;
   padding: 0;
 }
 
+.tm-nav-list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tm-bag.nav-link,
 .tm-bag {
   position: absolute;
   left: 0;
@@ -108,13 +127,14 @@
   width: var(--tm-bag-w);
   height: var(--tm-bag-h);
   display: block;
+  padding: 0;
   color: #fff;
   text-decoration: none;
   transform-origin: 50% 100%;
   visibility: hidden;
   pointer-events: none;
 }
-.tm-bag:focus-visible { outline: 3px dashed var(--tm-ink); outline-offset: 2px; }
+.tm-bag:focus, .tm-bag:focus-visible { outline: none; }
 
 .tm-bag-art { position: absolute; inset: 0; transition: transform .12s steps(2, end); }
 .tm-bag-label {
@@ -129,7 +149,6 @@
   text-transform: uppercase;
   letter-spacing: 1px;
   color: #fff;
-  text-shadow: 2px 2px 0 var(--tm-ink);
   transition: transform .12s steps(2, end);
 }
 
@@ -147,15 +166,6 @@
 
 .tm-bag[aria-current="page"] .tm-bag-label { color: var(--tm-selected); }
 .tm-bag[aria-current="page"]:hover .tm-bag-label { color: var(--tm-selected); }
-.tm-bag[aria-current="page"] .tm-bag-label::after {
-  content: '';
-  position: absolute;
-  left: 50%; bottom: 16px;
-  width: 6px; height: 6px;
-  margin-left: -3px;
-  background: var(--tm-selected);
-  box-shadow: 0 0 0 2px var(--tm-ink);
-}
 
 .tm[data-state="opening"] .tm-bag,
 .tm[data-state="closing"] .tm-bag,

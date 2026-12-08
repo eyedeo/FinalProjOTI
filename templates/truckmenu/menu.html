@@ -1,21 +1,25 @@
 {% load static %}
-<link rel="stylesheet" href="{% static 'truckmenu/truckmenu.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'truckmenu/truckmenu.css' %}?v=13">
 
-<div class="tm" id="truck-menu" data-state="closed">
-  <button class="tm-truck" type="button" aria-expanded="false" aria-controls="tm-bags" aria-label="Toggle menu">
+<nav class="navbar navbar-dark tm" id="truck-menu" data-state="closed" aria-label="Main menu">
+  <button class="navbar-toggler tm-truck" type="button" aria-expanded="false" aria-controls="tm-bags" aria-label="Toggle menu">
     <span class="tm-puffs" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="tm-truck-art" data-sprite="truck" aria-hidden="true"></span>
     <span class="tm-truck-label">Menu</span>
   </button>
 
-  <nav class="tm-bags" id="tm-bags" aria-label="Main menu">
-    {% for item in menu_items %}
-      <a class="tm-bag" href="{{ item.url }}" style="--i: {{ forloop.counter0 }}"{% if item.active %} aria-current="page"{% endif %}>
-        <span class="tm-bag-art" data-sprite="bag" aria-hidden="true"></span>
-        <span class="tm-bag-label">{{ item.label }}</span>
-      </a>
-    {% endfor %}
-  </nav>
-</div>
+  <div class="navbar-collapse collapse show tm-bags" id="tm-bags">
+    <ul class="navbar-nav tm-nav-list">
+      {% for item in menu_items %}
+        <li class="nav-item">
+          <a class="nav-link tm-bag" href="{{ item.url }}" style="--i: {{ forloop.counter0 }}"{% if item.active %} aria-current="page"{% endif %}>
+            <span class="tm-bag-art" data-sprite="bag" aria-hidden="true"></span>
+            <span class="tm-bag-label">{{ item.label }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</nav>
 
 <script src="{% static 'truckmenu/truckmenu.js' %}" defer></script>

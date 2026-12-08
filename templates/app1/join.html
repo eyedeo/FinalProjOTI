@@ -5,7 +5,7 @@
 {% block page_title %}Join{% endblock %}
 
 {% block content %}
-<div class="auth-box">
+<div class="container auth-box">
   <form action="{% url 'join' %}" method="POST">
     {% csrf_token %}
     <div>

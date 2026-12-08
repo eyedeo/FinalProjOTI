@@ -1,11 +1,13 @@
 {% extends "base.html" %}
-
+{% load static %}
 {% block title %}Home - One Trashy Internship{% endblock %}
 
 {% block page_title %}Home{% endblock %}
 
 {% block content %}
 <div class="intro-video-container">
-  <span class="intro-video-label">intro video</span>
+  <video controls width="100%" height="100%" style="object-fit: contain; background: #000;">
+    <source src="{% static 'video/OtiVideoIntro.mp4' %}" type="video/mp4">
+  </video>
 </div>
 {% endblock %}
