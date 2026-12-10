@@ -1072,6 +1072,10 @@
       return item;
     }
 
+    function idlePauseDuration() {
+      return fight.phase === 1 ? 0.5 : 0.25;
+    }
+
     function startNextAttackOrConjure() {
       const limit = fight.phase === 1 ? 2 : 3;
       if (fight.attacksDone >= limit) {
@@ -1272,7 +1276,7 @@
         addToast('what a waste..', S.b.x, 48, '#ff8ca4', 1.1);
       }
       fight.stage = 'IDLE';
-      fight.timer = fight.phase === 1 ? 0.6 : 0.35;
+      fight.timer = idlePauseDuration();
     }
 
     function updateFight(dt) {
@@ -1382,7 +1386,7 @@
         if (fight.timer >= 0.34) {
           fight.attacksDone += 1;
           fight.stage = 'IDLE';
-          fight.timer = fight.phase === 1 ? 1.0 : 0.5;
+          fight.timer = idlePauseDuration();
           S.b.pose = 'idle';
         }
       } else if (fight.stage === 'CONJURE_MOVE') {
