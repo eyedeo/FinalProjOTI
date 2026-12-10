@@ -309,7 +309,10 @@
       attackType: 'slash',
       targetX: 160,
       startX: 160,
-      warnDur: 1.0,
+      warnDur: 0.72,
+      seenSlash: false,
+      seenTpose: false,
+      warnBanner: '',
       strikeHitApplied: false,
       conjureItem: null,
       conjureTimer: 5.0,
@@ -692,9 +695,6 @@
           c.strokeStyle = progress > 0.75 ? '#fff' : '#ff384c';
           c.lineWidth = 2;
           c.strokeRect(zx + 1, zy + 1, zw - 2, zh - 2);
-          const bob = Math.round(Math.sin(S.time * 14) * 2);
-          txt('^ JUMP ^', 44, zy + zh / 2 + bob, 6.5, '#ffe14d');
-          txt('^ JUMP ^', W - 44, zy + zh / 2 + bob, 6.5, '#ffe14d');
         } else if (fight.attackType === 'tpose') {
           const zw = 64;
           const zx = Math.round(S.b.x - zw / 2);
@@ -708,9 +708,21 @@
           c.strokeStyle = progress > 0.75 ? '#fff' : '#ff384c';
           c.lineWidth = 2;
           c.strokeRect(zx + 1, zy + 1, zw - 2, zh - 2);
-          const nudge = Math.round(Math.sin(S.time * 16) * 2);
-          txt('<-', zx - 10 - nudge, m.groundY - 18, 7, '#ffe14d');
-          txt('->', zx + zw + 10 + nudge, m.groundY - 18, 7, '#ffe14d');
+        }
+        if (fight.warnBanner && Math.floor(S.time * 12) % 2 === 0) {
+          c.save();
+          c.imageSmoothingEnabled = true;
+          const bannerSize = fight.warnBanner === 'JUMP!' ? 24 : 18;
+          c.font = `900 ${bannerSize}px "ADDSBP", sans-serif`;
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.lineJoin = 'round';
+          c.lineWidth = 4;
+          c.strokeStyle = '#080e19';
+          c.strokeText(fight.warnBanner, W / 2, Math.round(H * 0.36));
+          c.fillStyle = '#ff2a3e';
+          c.fillText(fight.warnBanner, W / 2, Math.round(H * 0.36));
+          c.restore();
         }
       } else if (fight.stage === 'STRIKE') {
         const u = clamp(fight.timer / 0.34, 0, 1);
@@ -1025,6 +1037,9 @@
       fight.stage = 'IDLE';
       fight.timer = graceDelay;
       fight.attacksDone = 0;
+      fight.seenSlash = false;
+      fight.seenTpose = false;
+      fight.warnBanner = '';
       fight.conjureItem = null;
       fight.toasts = [];
       fight.records = [];
@@ -1094,7 +1109,8 @@
         fight.attacksDone = 0;
       }
       fight.attackType = Math.random() < 0.5 ? 'slash' : 'tpose';
-      fight.warnDur = fight.phase === 1 ? 1.0 : 0.5;
+      fight.warnDur = fight.phase === 1 ? 0.72 : 0.5;
+      fight.warnBanner = '';
       fight.startX = S.b.x;
       fight.targetX = fight.attackType === 'slash' ? 160 : clamp(S.sp.x, 42, W - 42);
       fight.stage = 'MOVE';
@@ -1352,6 +1368,15 @@
         if (u >= 1) {
           fight.stage = 'WARN';
           fight.timer = 0;
+          if (fight.attackType === 'slash' && !fight.seenSlash) {
+            fight.seenSlash = true;
+            fight.warnBanner = 'JUMP!';
+          } else if (fight.attackType === 'tpose' && !fight.seenTpose) {
+            fight.seenTpose = true;
+            fight.warnBanner = 'MOVE ASIDE!';
+          } else {
+            fight.warnBanner = '';
+          }
           S.b.pose = fight.attackType;
           S.b.poseFrame = 0;
           playBeep(fight.phase === 2 ? 780 : 620, 0.08, 0.12);
