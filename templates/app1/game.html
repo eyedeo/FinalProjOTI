@@ -3,7 +3,7 @@
 {% block title %}Game - One Trashy Internship{% endblock %}
 {% block page_title %}Game{% endblock %}
 {% block page_class %}game-page{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'css/trash-game.css' %}?v=49">{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/trash-game.css' %}?v=51">{% endblock %}
 {% block content %}
 {{ game_progress|json_script:"tg-saved" }}
 {% if user.is_authenticated %}<form hidden id="tg-save" method="post" action="{% url 'save_game' %}">{% csrf_token %}<input name="player" value="{{ user.pk }}"></form>{% endif %}
@@ -25,6 +25,6 @@
 </section>
 </div>
 <script src="{% static 'js/boss-assets.js' %}?v=1" defer></script>
-<script src="{% static 'js/boss-battle.js' %}?v=11" defer></script>
+<script src="{% static 'js/boss-battle.js' %}?v=14" defer></script>
 <script src="{% static 'js/trash-game.js' %}?v=50" defer></script>
 {% endblock %}

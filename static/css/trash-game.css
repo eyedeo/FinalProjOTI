@@ -32,8 +32,7 @@ body.game-page { height:100dvh; min-height:0; display:flex; flex-direction:colum
 .tg-bin strong { text-transform:uppercase; font-size:clamp(12px,2.8cqh,24px); }
 .tg-score { display:none; white-space:pre-line; text-align:center; background:#14152be8; padding:3px 10px; line-height:1.25; font-size:clamp(16px,3.7cqh,32px); }
 .tg-help { position:absolute; bottom:1%; width:100%; text-align:center; font-size:clamp(11px,2.3cqh,18px); margin:0; }
-.tg:not([data-state="PLAYING"]):not([data-state="BOSS_FIGHT"]) .tg-help { visibility:hidden; }
-.tg[data-state="BOSS_FIGHT"] .tg-help { z-index:4; color:#ffffff; text-shadow:2px 2px 0 #080e19; font-size:clamp(10px,2cqh,16px); }
+.tg:not([data-state="PLAYING"]) .tg-help { visibility:hidden; }
 .tg-panel { position:absolute; z-index:3; top:22%; left:10%; width:80%; text-align:center; animation:tg-pop .3s steps(5); }
 .tg-panel h2 { font:inherit; font-size:clamp(26px,6cqh,52px); color:#ffffff; margin:1cqh 0; }
 .tg-panel p { display:table; margin:1cqh auto; padding:5px 10px; background:#14152be8; font-size:clamp(15px,3cqh,24px); }
@@ -233,7 +232,7 @@ body.game-page { height:100dvh; min-height:0; display:flex; flex-direction:colum
 .tg-pause-card button:hover { background:#00c2ff; color:#14152b; }
 
 /* Level 11 Boss Battle overlay & dialogue */
-.tg:is([data-state="BOSS_CUTSCENE"],[data-state="BOSS_FIGHT"],[data-state="BOSS_GAMEOVER"],[data-state="BOSS_VICTORY"]) :is(.tg-bins,.tg-item,.tg-hud,.tg-scene) { visibility:hidden; }
+.tg:is([data-state="BOSS_CUTSCENE"],[data-state="BOSS_CONTROLS"],[data-state="BOSS_FIGHT"],[data-state="BOSS_GAMEOVER"],[data-state="BOSS_VICTORY"]) :is(.tg-bins,.tg-item,.tg-hud,.tg-scene) { visibility:hidden; }
 .tg-boss-layer { position:absolute; inset:0; z-index:3; background:#000; overflow:hidden; }
 .tg-boss-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; image-rendering:pixelated; transition:filter .5s ease; }
 .tg-boss-canvas.blur { filter:blur(4px) brightness(0.55); }
@@ -261,3 +260,15 @@ body.game-page { height:100dvh; min-height:0; display:flex; flex-direction:colum
 .tg-boss-win-card p { margin:0; font-size:clamp(13px,2.5cqh,20px); color:#ffffff; }
 .tg .tg-boss-win-card button { margin-top:6px; padding:10px 22px; background:#14152b; color:#ffe14d; border:3px solid #ffe14d; box-shadow:4px 4px #080e19; font-size:clamp(14px,2.8cqh,22px); }
 .tg .tg-boss-win-card button:hover { background:#ffe14d; color:#14152b; }
+.tg-boss-controls { position:absolute; inset:0; z-index:7; display:grid; place-items:center; background:rgba(8,12,24,0.38); padding:3%; }
+.tg-boss-ctrl-card { text-align:center; padding:clamp(14px,3.2cqh,26px) clamp(18px,3.6cqw,34px); background:rgba(20,21,43,0.96); border:4px solid #00c2ff; box-shadow:8px 8px #080e19; display:flex; flex-direction:column; align-items:center; gap:clamp(8px,1.7cqh,14px); max-width:92%; box-sizing:border-box; animation:tg-pop .3s steps(5); }
+.tg-boss-ctrl-card h2 { margin:0; font:inherit; font-size:clamp(18px,4.2cqh,34px); color:#00c2ff; line-height:1.15; }
+.tg-boss-ctrl-strike { position:relative; display:inline-block; color:#8ca5c3; padding:0 3px; }
+.tg-boss-ctrl-strike::after { content:''; position:absolute; left:-3px; right:-3px; top:50%; height:4px; background:#ff2d41; transform:rotate(-5deg); }
+.tg-boss-ctrl-die { color:#ff384c; }
+.tg-boss-ctrl-sub { margin:0; font-size:clamp(11px,2.1cqh,17px); color:#ffe14d; line-height:1.25; }
+.tg-boss-ctrl-list { display:flex; flex-direction:column; gap:clamp(6px,1.4cqh,11px); width:100%; margin:4px 0; }
+.tg-boss-ctrl-row { display:grid; grid-template-columns:minmax(140px,42%) 1fr; align-items:center; gap:clamp(10px,2cqw,18px); text-align:left; font-size:clamp(11px,2.1cqh,17px); color:#ffffff; }
+.tg-boss-ctrl-key { display:inline-block; text-align:center; padding:5px 10px; background:#0d1122; border:2px solid #00c2ff; color:#ffe14d; white-space:nowrap; }
+.tg .tg-boss-ctrl-ok { margin-top:4px; padding:clamp(7px,1.5cqh,12px) clamp(24px,4.2cqw,38px); background:#00c2ff; color:#14152b; border:3px solid #080e19; box-shadow:4px 4px #080e19; font-size:clamp(15px,3cqh,24px); }
+.tg .tg-boss-ctrl-ok:hover { background:#ffe14d; color:#14152b; }

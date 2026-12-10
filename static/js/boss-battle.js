@@ -26,10 +26,10 @@
 
   function metrics() {
     return {
-      horizon: H - 66,
-      groundY: H - 24,
-      binY: H - 22,
-      curbY: H - 18,
+      horizon: H - 54,
+      groundY: H - 14,
+      binY: H - 12,
+      curbY: H,
     };
   }
 
@@ -71,7 +71,7 @@
     const musicAudio = options.sounds.music ? new Audio(options.sounds.music) : null;
     if (musicAudio) {
       musicAudio.loop = true;
-      musicAudio.volume = 0.52;
+      musicAudio.volume = 0.20;
     }
     const kickAudio = options.sounds.kick ? new Audio(options.sounds.kick) : null;
     if (kickAudio) kickAudio.volume = 0.75;
@@ -207,6 +207,19 @@
           <button type="button" class="tg-boss-continue">CONTINUE</button>
         </div>
       </div>
+      <div class="tg-boss-controls" hidden>
+        <div class="tg-boss-ctrl-card">
+          <h2>HOW TO <span class="tg-boss-ctrl-strike">FIGHT</span> <span class="tg-boss-ctrl-die">NOT DIE</span></h2>
+          <p class="tg-boss-ctrl-sub">FILL BINS WITH TRASH &amp; KICK AT THE AI TO DRAIN ITS WATER!!</p>
+          <div class="tg-boss-ctrl-list">
+            <div class="tg-boss-ctrl-row"><span class="tg-boss-ctrl-key">A/D or &larr;/&rarr;</span><span>MOVE LEFT / RIGHT</span></div>
+            <div class="tg-boss-ctrl-row"><span class="tg-boss-ctrl-key">SPACE</span><span>JUMP</span></div>
+            <div class="tg-boss-ctrl-row"><span class="tg-boss-ctrl-key">E (BY FULL BIN)</span><span>KICK BIN</span></div>
+            <div class="tg-boss-ctrl-row"><span class="tg-boss-ctrl-key">CLICK A BIN</span><span>SORT ITEM (WHEN ONE APPEARS)</span></div>
+          </div>
+          <button type="button" class="tg-boss-ctrl-ok">OK</button>
+        </div>
+      </div>
     `;
     root.append(layer);
 
@@ -223,6 +236,8 @@
     const backBtn = layer.querySelector('.tg-boss-back');
     const winPanel = layer.querySelector('.tg-boss-victory');
     const winContinueBtn = layer.querySelector('.tg-boss-continue');
+    const ctrlPanel = layer.querySelector('.tg-boss-controls');
+    const ctrlOkBtn = layer.querySelector('.tg-boss-ctrl-ok');
     const explosions = [];
 
     const glitchCanvas = document.createElement('canvas');
@@ -239,8 +254,8 @@
       const aspect = rect.width / rect.height;
       const nextH = clamp(Math.round(W / aspect), 165, 250);
       if (nextH !== H) {
-        const prevGround = H - 24;
-        const nextGround = nextH - 24;
+        const prevGround = H - 14;
+        const nextGround = nextH - 14;
         const delta = nextGround - prevGround;
         H = nextH;
         S.sp.y += delta;
@@ -263,7 +278,7 @@
       sp: {
         vis: 0,
         x: 36,
-        y: H - 24,
+        y: H - 14,
         vy: 0,
         grounded: true,
         facing: 1,
@@ -276,7 +291,7 @@
         shieldGlow: 0,
         invuln: 0,
       },
-      n: { vis: 0, x: 68, y: H - 24, a: 1, glow: 0 },
+      n: { vis: 0, x: 68, y: H - 14, a: 1, glow: 0 },
       bins: [0, 0, 0],
       b: { vis: 0, rise: 0, alpha: 1, nameY: -12, barA: 0, fill: 0, x: 160, glitch: 0, pose: 'idle', poseFrame: 0 },
     };
@@ -443,16 +458,12 @@
       c.fillRect(0, roadTop, W, 24);
       c.fillStyle = '#ddd';
       for (let x = 0; x < W; x += 24) c.fillRect(x, roadTop + 11, 12, 2);
-      // Sidewalk & curb
+      // Full-height sidewalk down to the bottom edge
       c.fillStyle = '#9a9a9a';
-      c.fillRect(0, m.horizon, W, m.curbY - m.horizon);
+      c.fillRect(0, m.horizon, W, H - m.horizon);
       c.fillStyle = '#777';
       c.fillRect(0, m.horizon, W, 3);
-      for (let x = 0; x < W; x += 40) c.fillRect(x, m.horizon + 22, 1, m.curbY - (m.horizon + 22));
-      c.fillStyle = '#2d3242';
-      c.fillRect(0, m.curbY, W, H - m.curbY);
-      c.fillStyle = '#191d2b';
-      c.fillRect(0, m.curbY, W, 2);
+      for (let x = 0; x < W; x += 40) c.fillRect(x, m.horizon + 22, 1, H - (m.horizon + 22));
     }
 
     function drawTruck() {
@@ -1021,10 +1032,33 @@
       keys.right = false;
       cv.classList.remove('blur');
       goPanel.hidden = true;
+      winPanel.hidden = true;
+      ctrlPanel.hidden = true;
       skipBtn.hidden = true;
       hideDlg();
       mode = 'FIGHT';
       options.onStateChange?.('BOSS_FIGHT');
+    }
+
+    let pendingGrace = 1.4;
+    function showControlsIntro(graceDelay = 1.4) {
+      initFightState(graceDelay);
+      pendingGrace = graceDelay;
+      mode = 'CONTROLS';
+      cv.classList.add('blur');
+      ctrlPanel.hidden = false;
+      options.onStateChange?.('BOSS_CONTROLS');
+      ctrlOkBtn.focus({ preventScroll: true });
+    }
+
+    function startFightFromControls() {
+      if (mode !== 'CONTROLS') return;
+      ctrlPanel.hidden = true;
+      cv.classList.remove('blur');
+      fight.timer = pendingGrace;
+      mode = 'FIGHT';
+      options.onStateChange?.('BOSS_FIGHT');
+      root.focus({ preventScroll: true });
     }
 
     function pickConjureItem() {
@@ -1568,10 +1602,9 @@
       await say('sun', "ill use the sun to communicate from now on. you need to sort trash into the bins until they're full and then kick them towards that thing!! if we spew enough trash at that artificial bozo it'll run out of water and wont be able to function");
       await say('s', 'ummmmmmmm ok yeah that totally make sense');
       hideDlg();
-      await setBlur(false);
       if (cutsceneAbort) return;
 
-      initFightState(0.6);
+      showControlsIntro(1.4);
     }
 
     // ---- Events ----
@@ -1620,6 +1653,13 @@
     function onKeyDown(e) {
       if (destroyed) return;
       if (e.key === 'Escape') return;
+      if (mode === 'CONTROLS') {
+        if (e.key === 'Enter' && !e.repeat) {
+          e.preventDefault();
+          startFightFromControls();
+        }
+        return;
+      }
       if (mode === 'CUTSCENE' || mode === 'SHIELD_DLG') {
         if (e.key === ' ' || e.key === 'Enter') {
           e.preventDefault();
@@ -1656,6 +1696,8 @@
       if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
     }
 
+    ctrlOkBtn.addEventListener('click', startFightFromControls);
+
     skipBtn.addEventListener('click', () => {
       if (mode !== 'CUTSCENE') return;
       cutsceneAbort = true;
@@ -1665,8 +1707,7 @@
       adv = null;
       tws.length = 0;
       setTrack('boss');
-      // 2 second breather after skipping cutscene when boss music starts!
-      initFightState(2.0);
+      showControlsIntro(2.0);
     });
 
     retryBtn.addEventListener('click', () => {
